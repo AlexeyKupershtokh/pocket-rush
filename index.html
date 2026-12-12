@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1125" />
+    <meta name="description" content="Гонки игрушечных машин в 3D. Выбирай трассу, собирай бонусы и обгоняй соперников в Pocket Rush!" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="preload" href="./rush.webp" as="image" fetchpriority="high" />
+    <title>Pocket Rush — Мини-гонки в 3D</title>
+  </head>
+  <body>
+    <div id="app">
+      <main id="menu">
+        <div class="art">
+          <img class="key-art" src="./rush.webp" alt="" fetchpriority="high" />
+          <h1><img class="logo" src="./logo.webp" alt="Pocket Rush" /></h1>
+        </div>
+        <div class="panel">
+          <div class="setup">
+            <div class="section-title">
+              <h2 class="stripe">Выбери трассу</h2>
+              <span class="rule"></span>
+              <div class="specs"><span data-icon="flag"></span>3 круга<span data-icon="users"></span>4 соперника</div>
+            </div>
+            <div class="tracks" role="group" aria-label="Трасса"></div>
+            <div class="go">
+              <h2 class="stripe">Сложность</h2>
+              <div class="levels" role="group" aria-label="Сложность ботов">
+                <button data-level="normal" aria-pressed="true"><span data-icon="bolt"></span>Обычная</button>
+                <button data-level="hard" aria-pressed="false"><span data-icon="bolts"></span>Сложная</button>
+              </div>
+              <button class="primary" id="start"><span>Старт</span><span data-icon="arrows"></span></button>
+            </div>
+          </div>
+        </div>
+      </main>
+      <section id="game" aria-label="Заезд" hidden>
+        <div id="viewport"></div>
+        <div id="hud">
+          <div id="gauges">
+            <div class="gauge position"><span>Место</span><b id="rank">3</b><i>/ 5</i></div>
+            <div class="gauge"><span>Круг</span><b id="lap">1</b><i>/ 3</i></div>
+            <div class="gauge time"><span>Время</span><b id="time">0:00.00</b></div>
+          </div>
+          <div id="speed"><b id="kmh">0</b> км/ч<div id="speed-bar"></div></div>
+          <canvas id="map" width="440" height="360" aria-label="Мини-карта трассы"></canvas>
+          <div id="driver" aria-hidden="true">Вы</div>
+          <div id="count" aria-live="polite"></div>
+          <div id="hint"></div>
+          <div id="notice"></div>
+          <div id="touch">
+            <div class="steer">
+              <button data-pad="left" data-icon="left" aria-label="Влево"></button>
+              <button data-pad="right" data-icon="right" aria-label="Вправо"></button>
+            </div>
+            <div class="pedals">
+              <button data-pad="drift">Дрифт</button>
+              <button data-pad="brake" data-icon="brake" aria-label="Тормоз"></button>
+              <button data-pad="gas" data-icon="gas" aria-label="Газ"></button>
+            </div>
+          </div>
+          <button id="power" data-pad="use" aria-label="Применить бонус" disabled>
+            <span id="item-icon">?</span><span id="item-name"></span><kbd>Пробел</kbd>
+          </button>
+        </div>
+      </section>
+      <nav class="tools" aria-label="Настройки">
+        <button id="help" class="round" data-icon="help" aria-label="Как играть" title="Как играть"></button>
+        <button id="sound" class="round" data-icon="volume" aria-label="Выключить звук" title="Выключить звук"></button>
+        <button id="full" class="round" data-icon="expand" aria-label="На весь экран" title="На весь экран"></button>
+        <button id="pause" class="round" data-icon="pause" aria-label="Пауза" title="Пауза (Esc)" hidden></button>
+      </nav>
+      <div id="loading" hidden>
+        <img src="./logo.webp" alt="Pocket Rush" />
+        <div class="loader"></div>
+        <p role="status">Готовим трассу…</p>
+      </div>
+      <dialog id="modal" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <h2 class="stripe" id="modal-title"></h2>
+          <button id="close" class="round" data-icon="close" aria-label="Закрыть"></button>
+        </div>
+        <div id="modal-content"></div>
+      </dialog>
+      <div id="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
